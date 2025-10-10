@@ -5,6 +5,13 @@ Practice working with Python dictionaries - creating, accessing, modifying, and 
 
 
 def create_student_record(name, age, major, gpa):
+    return {
+        "name": str(name),
+        "age": int(age),
+        "major": str(major),
+        "gpa": float(gpa),
+    }
+    return students
     """
     Create a student record as a dictionary.
 
@@ -23,10 +30,10 @@ def create_student_record(name, age, major, gpa):
     """
     # TODO: Implement this function
     # Return a dictionary with the provided information
-    pass
 
 
 def get_value_safely(dictionary, key, default=None):
+    return dictionary.get(key, default)
     """
     Get a value from a dictionary safely, returning default if key doesn't exist.
 
@@ -47,10 +54,17 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
-    pass
 
 
 def merge_dictionaries(dict1, dict2):
+    merged = {}
+
+    for key in dict1:
+        merged[key]=dict1[key]
+    for key in dict2:
+        merged[key]=dict2[key]
+    return merged 
+
     """
     Merge two dictionaries. If keys conflict, dict2's values take precedence.
 
@@ -67,10 +81,19 @@ def merge_dictionaries(dict1, dict2):
     """
     # TODO: Implement this function
     # Create a new dictionary with items from both
-    pass
 
 
 def count_word_frequency(text):
+    import string
+    text = text.lower()
+    translator = str.maketrans('', '', string.punctuation)
+    text = text.translate(translator)
+    words = text.split()
+    freq = {}
+    for n in words:
+        freq[n] = freq.get(n, 0) + 1
+    return freq
+
     """
     Count the frequency of each word in a text string.
     Convert to lowercase and ignore punctuation.
@@ -91,10 +114,10 @@ def count_word_frequency(text):
     # 2. Remove punctuation (you can use .replace() or import string)
     # 3. Split into words
     # 4. Count each word's frequency
-    pass
 
 
 def invert_dictionary(dictionary):
+    return {n: k for k, n in dictionary.items()}
     """
     Invert a dictionary (swap keys and values).
     Assume all values are unique.
@@ -111,10 +134,10 @@ def invert_dictionary(dictionary):
     """
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
-    pass
 
 
 def filter_dictionary(dictionary, keys_to_keep):
+    return {k: dictionary[k] for k in keys_to_keep if k in dictionary}
     """
     Create a new dictionary with only the specified keys.
 
@@ -131,10 +154,16 @@ def filter_dictionary(dictionary, keys_to_keep):
     """
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
-    pass
 
 
 def group_by_first_letter(words):
+    grouped = {}
+    for n in words:
+        if not n:
+            continue  # ignore mots vides
+        first = n[0]
+        grouped.setdefault(first, []).append(n)
+    return grouped
     """
     Group words by their first letter.
 
@@ -153,10 +182,17 @@ def group_by_first_letter(words):
     #   - Get first letter
     #   - Add word to the list for that letter
     # Hint: Use .setdefault() or check if key exists
-    pass
 
 
 def calculate_grades_average(students):
+    averages = {}
+    for name, grades in students.items():
+        if grades:
+            avg = round(sum(grades) / len(grades), 2)
+        else:
+            avg = 0.0
+        averages[name] = avg
+    return averages
     """
     Calculate the average grade for each student.
 
@@ -178,10 +214,17 @@ def calculate_grades_average(students):
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
-    pass
 
 
 def nested_dict_access(data, keys):
+    current = data
+    for k in keys:
+        if isinstance(current, dict) and k in current:
+            current = current[k]
+        else:
+            return None
+    return current
+
     """
     Access a nested dictionary using a list of keys.
     Return None if any key doesn't exist.
@@ -203,7 +246,6 @@ def nested_dict_access(data, keys):
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
-    pass
 
 
 # Test cases
