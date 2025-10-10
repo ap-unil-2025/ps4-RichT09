@@ -5,6 +5,10 @@ Practice working with Python lists - creating, modifying, filtering, and transfo
 
 
 def create_number_list(start, end):
+    if start <= end:
+        return list(range(start, end+1))
+    else:
+        return list(range(start, end-1, -1))
     """
     Create a list of numbers from start to end (inclusive).
 
@@ -21,10 +25,10 @@ def create_number_list(start, end):
     """
     # TODO: Implement this function
     # Hint: Use range() and convert to list
-    pass
 
 
 def filter_even_numbers(numbers):
+    return[n for n in numbers if n%2==0]
     """
     Return a new list containing only the even numbers.
 
@@ -40,10 +44,10 @@ def filter_even_numbers(numbers):
     """
     # TODO: Implement this function
     # You can use a loop or list comprehension
-    pass
 
 
 def square_numbers(numbers):
+    return[n**2 for n in numbers]
     """
     Return a new list with each number squared.
 
@@ -59,10 +63,13 @@ def square_numbers(numbers):
     """
     # TODO: Implement this function
     # Hint: Try a list comprehension!
-    pass
 
 
 def find_max_min(numbers):
+    if not numbers:
+        return None
+    else:
+        return (max(numbers), min(numbers))
     """
     Find the maximum and minimum values in a list.
 
@@ -77,11 +84,19 @@ def find_max_min(numbers):
         (9, 1)
     """
     # TODO: Implement this function
-    # You can use max() and min() built-in functions
-    pass
+    # You can use max() and min() built-in functionn
 
 
 def remove_duplicates(items):
+    double = set()
+    result = []
+    for n in items:
+        if n not in double:
+            double.add(n)
+            result.append(n)
+    return result
+
+
     """
     Remove duplicate items from a list while preserving order.
 
@@ -98,10 +113,18 @@ def remove_duplicates(items):
     # TODO: Implement this function
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
-    pass
 
 
 def merge_lists(list1, list2):
+    result=[]
+    first = len(list1)
+    second = len(list2)
+    for n in range(max(first,second)):
+        if n < first:
+            result.append(list1[n])
+        if n < second:
+            result.append(list2[n])
+    return result
     """
     Merge two lists, alternating elements from each.
     If one list is longer, append remaining elements.
@@ -121,10 +144,10 @@ def merge_lists(list1, list2):
     """
     # TODO: Implement this function
     # Hint: Use a loop with index, handle different lengths
-    pass
 
 
 def list_statistics(numbers):
+
     """
     Calculate statistics for a list of numbers.
 
@@ -140,13 +163,25 @@ def list_statistics(numbers):
     """
     if not numbers:
         return None
-
+    total=sum(numbers)
+    count=len(numbers)
+    return {
+        "sum":total,
+        "average": total/count,
+        "count": count,
+        "max":max(numbers),
+        "min":min(numbers)
+    }
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
-    pass
-
 
 def chunk_list(items, chunk_size):
+    if chunk_size<=0:
+        raise ValueError("chunk_size should be > 0")
+    chunks = []
+    for n in range(0, len(items), chunk_size):
+        chunks.append(items[n:n+chunk_size])
+    return chunks
     """
     Split a list into chunks of specified size.
 
@@ -163,7 +198,6 @@ def chunk_list(items, chunk_size):
     """
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
-    pass
 
 
 # Test cases
